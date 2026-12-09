@@ -74,10 +74,10 @@ body {
 .cursor-modern {
   display: inline-block;
   width: 2px;
-  height: 1.15em;
+  height: 1.12em;
   background-color: #f497a8;
-  margin-left: 2px;
-  vertical-align: -0.15em;
+  margin-left: 1.5px;
+  vertical-align: -0.18em;
   border-radius: 1px;
   animation: modernPulse 0.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }

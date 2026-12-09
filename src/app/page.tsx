@@ -38,7 +38,15 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    scrollToBottom("smooth");
+    if (!chatContainerRef.current) {
+      scrollToBottom("smooth");
+      return;
+    }
+    const { scrollTop, scrollHeight, clientHeight } = chatContainerRef.current;
+    const isNearBottom = scrollHeight - scrollTop - clientHeight < 180;
+    if (isNearBottom) {
+      scrollToBottom(isLoading || isIntroTyping ? "auto" : "smooth");
+    }
   }, [messages, isLoading, isIntroTyping, scrollToBottom]);
 
   // Smooth 60fps fluid typing effect for intro welcome message
@@ -47,7 +55,8 @@ export default function Home() {
     setIsIntroTyping(true);
 
     const startTime = performance.now();
-    const charsPerSecond = 46; // fluid, editorial reading cadence
+    const charsPerSecond = 48; // fluid, editorial reading cadence
+    let lastCharCount = -1;
 
     const frame = (now: number) => {
       const elapsed = (now - startTime) / 1000;
@@ -56,12 +65,15 @@ export default function Home() {
         INTRO_TEXT.length
       );
 
-      const currentText = INTRO_TEXT.slice(0, targetCharCount);
-      setMessages((prev) =>
-        prev.map((msg) =>
-          msg.id === "welcome-message" ? { ...msg, content: currentText } : msg
-        )
-      );
+      if (targetCharCount !== lastCharCount) {
+        lastCharCount = targetCharCount;
+        const currentText = INTRO_TEXT.slice(0, targetCharCount);
+        setMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === "welcome-message" ? { ...msg, content: currentText } : msg
+          )
+        );
+      }
 
       if (targetCharCount < INTRO_TEXT.length) {
         introRafRef.current = requestAnimationFrame(frame);

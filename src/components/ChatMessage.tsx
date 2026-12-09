@@ -5,6 +5,150 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Sparkles, Copy, Check } from "lucide-react";
 
+interface HastNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+const BLOCK_CONTAINERS = new Set([
+  "root",
+  "ul",
+  "ol",
+  "blockquote",
+  "table",
+  "thead",
+  "tbody",
+  "tr",
+]);
+
+const INLINE_WRAPPERS = new Set([
+  "a",
+  "code",
+  "strong",
+  "em",
+  "del",
+  "s",
+  "span",
+]);
+
+const VOID_INLINE = new Set(["br", "img", "input"]);
+
+function createCursorNode(): HastNode {
+  return {
+    type: "element",
+    tagName: "span",
+    properties: { className: ["cursor-modern"], ariaHidden: "true" },
+    children: [],
+  };
+}
+
+function isWhitespaceText(node: HastNode): boolean {
+  return node.type === "text" && (!node.value || node.value.trim() === "");
+}
+
+function appendCursorToTree(node: HastNode, parentTag?: string): boolean {
+  if (!node.children || node.children.length === 0) {
+    if (node.type === "root") {
+      node.children = [
+        {
+          type: "element",
+          tagName: "p",
+          properties: {},
+          children: [createCursorNode()],
+        },
+      ];
+      return true;
+    }
+    if (node.type === "element" && node.tagName !== "hr" && !VOID_INLINE.has(node.tagName || "")) {
+      node.children = [createCursorNode()];
+      return true;
+    }
+    return false;
+  }
+
+  let lastIdx = node.children.length - 1;
+  const currentTag = node.tagName || node.type;
+  const isBlockList =
+    BLOCK_CONTAINERS.has(currentTag) ||
+    (currentTag === "li" &&
+      lastIdx > 0 &&
+      node.children[lastIdx - 1]?.type === "element" &&
+      node.children[lastIdx - 1]?.tagName === "p");
+
+  if (isBlockList) {
+    while (lastIdx >= 0 && isWhitespaceText(node.children[lastIdx])) {
+      lastIdx--;
+    }
+  }
+
+  if (lastIdx < 0) {
+    if (node.type === "root") {
+      node.children = [
+        {
+          type: "element",
+          tagName: "p",
+          properties: {},
+          children: [createCursorNode()],
+        },
+      ];
+      return true;
+    }
+    node.children.push(createCursorNode());
+    return true;
+  }
+
+  const lastChild = node.children[lastIdx];
+
+  if (lastChild.type === "text") {
+    node.children.splice(lastIdx + 1, 0, createCursorNode());
+    return true;
+  }
+
+  if (lastChild.type === "element") {
+    const tag = lastChild.tagName || "";
+
+    if (tag === "pre") {
+      return appendCursorToTree(lastChild, "pre");
+    }
+
+    if (tag === "code" && parentTag === "pre") {
+      return appendCursorToTree(lastChild, "code");
+    }
+
+    if (INLINE_WRAPPERS.has(tag) || VOID_INLINE.has(tag)) {
+      node.children.splice(lastIdx + 1, 0, createCursorNode());
+      return true;
+    }
+
+    if (tag === "hr") {
+      node.children.splice(lastIdx + 1, 0, {
+        type: "element",
+        tagName: "p",
+        properties: {},
+        children: [createCursorNode()],
+      });
+      return true;
+    }
+
+    return appendCursorToTree(lastChild, tag);
+  }
+
+  node.children.push(createCursorNode());
+  return true;
+}
+
+function rehypeInlineCursor() {
+  return (tree: HastNode) => {
+    appendCursorToTree(tree);
+  };
+}
+
+const REMARK_PLUGINS = [remarkGfm];
+const REHYPE_STREAMING_PLUGINS = [rehypeInlineCursor];
+
 export interface MessageItem {
   id: string;
   role: "user" | "assistant";
@@ -55,7 +199,8 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
         ) : (
           <div className="prose-dark overflow-hidden">
             <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
+              remarkPlugins={REMARK_PLUGINS}
+              rehypePlugins={isStreaming ? REHYPE_STREAMING_PLUGINS : undefined}
               components={{
                 a: ({ href, children }) => (
                   <a
@@ -114,8 +259,6 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
             >
               {message.content}
             </ReactMarkdown>
-
-            {isStreaming && <span className="cursor-modern" />}
           </div>
         )}
 
