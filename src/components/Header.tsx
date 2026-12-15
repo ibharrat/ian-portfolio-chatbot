@@ -67,19 +67,19 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#441f30] paper-bar">
+    <header className="sticky top-0 z-40 w-full border-b border-[#54243a] paper-bar">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Left: Branding */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg paper-card font-semibold text-[#f3e7eb] text-xs tracking-wider shrink-0">
+          <div className="flex items-center justify-center w-8 h-8 rounded-lg paper-card font-semibold text-[#fcf5f7] text-xs tracking-wider shrink-0">
             IB
           </div>
 
           <div className="min-w-0">
-            <h1 className="text-sm font-semibold text-[#f7eef1] tracking-tight truncate">
+            <h1 className="text-sm font-semibold text-[#fcf5f7] tracking-tight truncate">
               Ian Bharrat&apos;s Portfolio AI Agent
             </h1>
-            <p className="text-[11px] text-[#9b808b] truncate max-w-[200px] sm:max-w-none">
+            <p className="text-[11px] text-[#b496a3] truncate max-w-[200px] sm:max-w-none">
               Software Engineering • Infrastructure • Data Analytics
             </p>
           </div>

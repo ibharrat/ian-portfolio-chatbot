@@ -40,7 +40,7 @@ export function ProfileSidebar({
 
       {/* Layered matte construction paper sidebar */}
       <aside
-        className={`fixed top-14 right-0 bottom-0 z-40 w-full sm:w-96 paper-bar border-l border-[#441f30] overflow-y-auto transition-transform duration-200 ease-in-out lg:static lg:block ${
+        className={`fixed top-14 right-0 bottom-0 z-40 w-full sm:w-96 paper-bar border-l border-[#54243a] overflow-y-auto transition-transform duration-200 ease-in-out lg:static lg:block ${
           isOpen ? "translate-x-0" : "translate-x-full lg:hidden"
         }`}
       >

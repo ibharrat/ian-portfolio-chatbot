@@ -188,8 +188,8 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
       <div
         className={`relative max-w-[88%] sm:max-w-[82%] rounded-2xl px-4 py-3 text-sm transition-all ${
           isUser
-            ? "paper-bubble-user text-[#f7eef1] rounded-tr-sm"
-            : "paper-bubble-assistant text-[#eadde1] rounded-tl-sm"
+            ? "paper-bubble-user text-[#fcf5f7] rounded-tr-sm"
+            : "paper-bubble-assistant text-[#f2e6ea] rounded-tl-sm"
         }`}
       >
         {isUser ? (
@@ -207,18 +207,18 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#f497a8] hover:text-[#ffb3c1] underline underline-offset-2 transition-colors"
+                    className="text-[#f9b2c0] hover:text-[#ffd0d9] underline underline-offset-2 transition-colors"
                   >
                     {children}
                   </a>
                 ),
                 ul: ({ children }) => (
-                  <ul className="list-disc pl-5 my-2 space-y-1 text-[#eadde1]">
+                  <ul className="list-disc pl-5 my-2 space-y-1 text-[#f2e6ea]">
                     {children}
                   </ul>
                 ),
                 ol: ({ children }) => (
-                  <ol className="list-decimal pl-5 my-2 space-y-1 text-[#eadde1]">
+                  <ol className="list-decimal pl-5 my-2 space-y-1 text-[#f2e6ea]">
                     {children}
                   </ol>
                 ),
@@ -226,12 +226,12 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
                   <li className="leading-relaxed">{children}</li>
                 ),
                 p: ({ children }) => (
-                  <p className="leading-relaxed mb-2.5 last:mb-0 text-[#eadde1]">
+                  <p className="leading-relaxed mb-2.5 last:mb-0 text-[#f2e6ea]">
                     {children}
                   </p>
                 ),
                 strong: ({ children }) => (
-                  <strong className="font-semibold text-[#f7eef1]">
+                  <strong className="font-semibold text-[#fcf5f7]">
                     {children}
                   </strong>
                 ),
@@ -239,17 +239,17 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
                   const isInline = !className;
                   if (isInline) {
                     return (
-                      <code className="px-1.5 py-0.5 rounded bg-[#361826] border border-[#4e2437] text-[#ebc2cd] font-mono text-[0.85em]">
+                      <code className="px-1.5 py-0.5 rounded bg-[#421b2d] border border-[#5d2941] text-[#f0cad5] font-mono text-[0.85em]">
                         {children}
                       </code>
                     );
                   }
                   return (
-                    <div className="my-2 rounded-lg overflow-hidden border border-[#3f1d2c] bg-[#1d0c14]">
-                      <div className="flex items-center justify-between px-3 py-1.5 bg-[#2a121d] border-b border-[#3f1d2c] text-xs text-[#bba3ac] font-mono">
+                    <div className="my-2 rounded-lg overflow-hidden border border-[#4a2033] bg-[#220c16]">
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-[#321321] border-b border-[#4a2033] text-xs text-[#c9b0ba] font-mono">
                         <span>Code</span>
                       </div>
-                      <pre className="p-3 text-xs font-mono text-[#eadde1] overflow-x-auto">
+                      <pre className="p-3 text-xs font-mono text-[#f2e6ea] overflow-x-auto">
                         <code>{children}</code>
                       </pre>
                     </div>
@@ -264,7 +264,7 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
 
         {/* Message footer & copy action */}
         <div
-          className={`flex items-center gap-2 mt-1.5 text-[11px] text-[#9b808b] ${
+          className={`flex items-center gap-2 mt-1.5 text-[11px] text-[#b496a3] ${
             isUser ? "justify-end" : "justify-between"
           }`}
         >
@@ -274,7 +274,7 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
             <button
               onClick={copyContent}
               title="Copy message"
-              className="opacity-0 group-hover:opacity-100 flex items-center gap-1 text-[11px] text-[#9b808b] hover:text-[#e3cfd6] transition-opacity ml-auto"
+              className="opacity-0 group-hover:opacity-100 flex items-center gap-1 text-[11px] text-[#b496a3] hover:text-[#f2e6ea] transition-opacity ml-auto"
             >
               {copied ? (
                 <>

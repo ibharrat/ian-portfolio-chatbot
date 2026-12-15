@@ -338,11 +338,15 @@ export default function Home() {
   };
 
   return (
-    <div className="relative flex flex-col h-screen paper-canvas text-[#eadde1] overflow-hidden font-sans">
-      {/* Subtle tactile construction paper grain overlay across all layered sheets */}
+    <div className="relative flex flex-col h-screen paper-canvas text-[#f2e6ea] overflow-hidden font-sans">
+      {/* Rough bump-mapped construction paper relief + organic pulp mottling */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-50 paper-grain opacity-[0.06] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 z-50 paper-rough-tooth opacity-[0.17] mix-blend-soft-light"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-50 paper-pulp-mottle opacity-[0.11] mix-blend-overlay"
       />
 
       {/* Top Header */}
@@ -396,10 +400,10 @@ export default function Home() {
           )}
 
           {/* Input Area - Layered matte construction paper bar */}
-          <div className="p-4 sm:p-5 border-t border-[#441f30] paper-bar">
+          <div className="p-4 sm:p-5 border-t border-[#54243a] paper-bar">
             <div className="max-w-3xl mx-auto space-y-2">
               {/* Text Input Box */}
-              <div className="relative flex items-end rounded-xl paper-card focus-within:border-[#70324e] transition-colors">
+              <div className="relative flex items-end rounded-xl paper-card focus-within:border-[#853a5b] transition-colors">
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -408,7 +412,7 @@ export default function Home() {
                   placeholder="Ask a question about Ian's experience or background..."
                   rows={1}
                   disabled={isLoading}
-                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#eadde1] placeholder-[#8f757f] focus:outline-none max-h-44 disabled:opacity-60"
+                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#f2e6ea] placeholder-[#a88b97] focus:outline-none max-h-44 disabled:opacity-60"
                 />
 
                 <div className="absolute right-2 bottom-2 flex items-center gap-1.5">
@@ -416,16 +420,16 @@ export default function Home() {
                     <button
                       onClick={stopGenerating}
                       title="Stop generating"
-                      className="p-1.5 rounded-lg paper-button text-[#eadde1] transition-colors"
+                      className="p-1.5 rounded-lg paper-button text-[#f2e6ea] transition-colors"
                     >
-                      <Square className="w-4 h-4 fill-[#eadde1]" />
+                      <Square className="w-4 h-4 fill-[#f2e6ea]" />
                     </button>
                   ) : (
                     <button
                       onClick={() => sendMessage()}
                       disabled={!input.trim()}
                       title="Send message (Enter)"
-                      className="p-1.5 rounded-lg paper-button text-[#f7eef1] disabled:opacity-35 transition-colors"
+                      className="p-1.5 rounded-lg paper-button text-[#fcf5f7] disabled:opacity-35 transition-colors"
                     >
                       <Send className="w-4 h-4" />
                     </button>
@@ -434,7 +438,7 @@ export default function Home() {
               </div>
 
               {/* Subtitle / Footer notes */}
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#957b85] px-1">
+              <div className="flex items-center justify-between text-[11px] font-medium text-[#a88b97] px-1">
                 <span>Grounded in Ian Bharrat&apos;s resume, projects, and credentials</span>
                 <span className="hidden sm:inline">Press Enter to send</span>
               </div>
