@@ -14,14 +14,10 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          '"Helvetica Neue"',
-          "Helvetica",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "Roboto",
-          "Arial",
-          "sans-serif",
+          "var(--font-playfair)",
+          '"Playfair Display"',
+          "Georgia",
+          "serif",
         ],
       },
     },
