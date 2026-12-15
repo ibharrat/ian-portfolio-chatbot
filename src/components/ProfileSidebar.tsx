@@ -10,7 +10,6 @@ import {
   Code2,
   MapPin,
   Mail,
-  Phone,
   ChevronRight,
   X,
   Target,
@@ -104,13 +103,6 @@ export function ProfileSidebar({
               >
                 <Mail className="w-3.5 h-3.5 text-[#bfa5af]" />
                 <span>{IAN_PROFILE.email}</span>
-              </a>
-              <a
-                href={`tel:${IAN_PROFILE.phone}`}
-                className="flex items-center gap-2 hover:text-[#f7eef1] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#bfa5af]" />
-                <span>{IAN_PROFILE.phone}</span>
               </a>
             </div>
           </div>

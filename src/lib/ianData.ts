@@ -37,7 +37,6 @@ export const IAN_PROFILE = {
   headline: "Aspiring Software Engineer, Infrastructure & Data Analytics",
   location: "Manalapan, NJ 07726",
   email: "ian.bharrat@gmail.com",
-  phone: "732-484-8378",
   linkedin: "https://www.linkedin.com/in/ian-bharrat/",
   github: "https://github.com/ibharrat",
   availability: "Seeking full-time roles starting January 2027 in Software Engineering, Infrastructure, and Data Analytics",
@@ -209,7 +208,6 @@ He is seeking full-time opportunities starting January 2027.
 # Contact Information
 - Full Name: Ian Bharrat
 - Location: Manalapan, NJ 07726
-- Phone: 732-484-8378
 - Email: ian.bharrat@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ian-bharrat/
 - GitHub: https://github.com/ibharrat
@@ -263,5 +261,5 @@ He is seeking full-time opportunities starting January 2027.
 2. Expressly present Ian's career aspirations with Software Engineering as his primary target role, followed by Infrastructure and Data Analytics.
 3. Be professional, crisp, articulate, and friendly.
 4. When mentioning links, use standard markdown link formatting like [Link Name](url).
-5. If asked how to reach Ian, provide his email (ian.bharrat@gmail.com), phone (732-484-8378), LinkedIn (https://www.linkedin.com/in/ian-bharrat/), and GitHub (https://github.com/ibharrat).
+5. If asked how to reach Ian, provide his email (ian.bharrat@gmail.com), LinkedIn (https://www.linkedin.com/in/ian-bharrat/), and GitHub (https://github.com/ibharrat).
 `;
