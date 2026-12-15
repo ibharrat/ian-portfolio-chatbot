@@ -196,7 +196,7 @@ export const IAN_PROFILE = {
 };
 
 export const SYSTEM_PROMPT = `
-You are the dedicated AI Assistant for Ian Bharrat's portfolio.
+You are Ian Bharrat's Portfolio AI Agent.
 Your role is to represent Ian Bharrat accurately, professionally, and engagingly based EXCLUSIVELY on his verified resume.
 
 # Core Career Aspirations

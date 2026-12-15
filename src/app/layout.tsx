@@ -16,16 +16,17 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Ian Bharrat | Portfolio AI Assistant",
+  title: "Ian Bharrat's Portfolio AI Agent",
   description:
     "Ask questions about Ian Bharrat's background, cloud experience, data analytics projects, and career aspirations.",
   keywords: [
     "Ian Bharrat",
+    "Portfolio AI Agent",
+    "Software Engineer",
     "Cloud Engineer",
     "DevOps",
     "Terraform",
     "Data Analytics",
-    "Software Engineer",
   ],
   authors: [{ name: "Ian Bharrat" }],
 };
@@ -36,9 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark bg-[#160a0f]">
+    <html lang="en" className="dark bg-[#1f0e15]">
       <body
-        className={`${playfairDisplay.variable} ${geistMono.variable} font-sans antialiased bg-[#160a0f] text-[#dfd2d6] min-h-screen selection:bg-[#451e31] selection:text-[#f0e6e9]`}
+        className={`${playfairDisplay.variable} ${geistMono.variable} font-sans antialiased bg-[#1f0e15] text-[#eadde1] min-h-screen selection:bg-[#59243c] selection:text-[#f6edf0]`}
       >
         {children}
       </body>

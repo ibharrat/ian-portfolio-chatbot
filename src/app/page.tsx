@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { ProfileSidebar } from "@/components/ProfileSidebar";
 import { ChatMessage, MessageItem } from "@/components/ChatMessage";
 
-const INTRO_TEXT = `Hello! I'm Ian Bharrat's AI Assistant.
+const INTRO_TEXT = `Hello! I'm Ian Bharrat's Portfolio AI Agent.
 
 I can answer questions regarding Ian's background, qualifications, and career goals.`;
 
@@ -338,7 +338,13 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#160a0f] text-[#dfd2d6] overflow-hidden font-sans">
+    <div className="relative flex flex-col h-screen paper-canvas text-[#eadde1] overflow-hidden font-sans">
+      {/* Subtle tactile construction paper grain overlay across all layered sheets */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-50 paper-grain opacity-[0.06] mix-blend-overlay"
+      />
+
       {/* Top Header */}
       <Header
         sidebarOpen={sidebarOpen}
@@ -350,7 +356,7 @@ export default function Home() {
       {/* Main Container */}
       <div className="flex flex-1 overflow-hidden relative">
         {/* Chat Area */}
-        <main className="flex-1 flex flex-col h-full bg-[#160a0f] relative">
+        <main className="flex-1 flex flex-col h-full relative">
           {/* Messages Scroll Area */}
           <div
             ref={chatContainerRef}
@@ -383,17 +389,17 @@ export default function Home() {
           {showScrollBottom && (
             <button
               onClick={() => scrollToBottom("smooth")}
-              className="absolute bottom-24 right-6 z-20 p-2 rounded-full bg-[#25121b] border border-[#3d1e2d] text-[#dfd2d6] hover:text-[#f0e6e9] hover:bg-[#321824] transition-colors"
+              className="absolute bottom-24 right-6 z-20 p-2 rounded-full paper-button text-[#eadde1] hover:text-[#f7eef1] transition-colors"
             >
               <ArrowDown className="w-4 h-4" />
             </button>
           )}
 
-          {/* Input Area - Solid opaque matte wine red bar */}
-          <div className="p-4 sm:p-5 border-t border-[#341825] bg-[#1e0e15]">
+          {/* Input Area - Layered matte construction paper bar */}
+          <div className="p-4 sm:p-5 border-t border-[#441f30] paper-bar">
             <div className="max-w-3xl mx-auto space-y-2">
               {/* Text Input Box */}
-              <div className="relative flex items-end rounded-xl bg-[#25121b] border border-[#3d1e2d] focus-within:border-[#632e47] transition-colors">
+              <div className="relative flex items-end rounded-xl paper-card focus-within:border-[#70324e] transition-colors">
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -402,7 +408,7 @@ export default function Home() {
                   placeholder="Ask a question about Ian's experience or background..."
                   rows={1}
                   disabled={isLoading}
-                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#dfd2d6] placeholder-[#756168] focus:outline-none max-h-44 disabled:opacity-60"
+                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#eadde1] placeholder-[#8f757f] focus:outline-none max-h-44 disabled:opacity-60"
                 />
 
                 <div className="absolute right-2 bottom-2 flex items-center gap-1.5">
@@ -410,16 +416,16 @@ export default function Home() {
                     <button
                       onClick={stopGenerating}
                       title="Stop generating"
-                      className="p-1.5 rounded-lg bg-[#381c29] hover:bg-[#4a2436] text-[#dfd2d6] transition-colors"
+                      className="p-1.5 rounded-lg paper-button text-[#eadde1] transition-colors"
                     >
-                      <Square className="w-4 h-4 fill-[#dfd2d6]" />
+                      <Square className="w-4 h-4 fill-[#eadde1]" />
                     </button>
                   ) : (
                     <button
                       onClick={() => sendMessage()}
                       disabled={!input.trim()}
                       title="Send message (Enter)"
-                      className="p-1.5 rounded-lg bg-[#381c29] hover:bg-[#4a2436] text-[#f0e6e9] border border-[#52283d] disabled:opacity-30 disabled:hover:bg-[#381c29] transition-colors"
+                      className="p-1.5 rounded-lg paper-button text-[#f7eef1] disabled:opacity-35 transition-colors"
                     >
                       <Send className="w-4 h-4" />
                     </button>
@@ -428,7 +434,7 @@ export default function Home() {
               </div>
 
               {/* Subtitle / Footer notes */}
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#756168] px-1">
+              <div className="flex items-center justify-between text-[11px] font-medium text-[#957b85] px-1">
                 <span>Grounded in Ian Bharrat&apos;s resume, projects, and credentials</span>
                 <span className="hidden sm:inline">Press Enter to send</span>
               </div>
