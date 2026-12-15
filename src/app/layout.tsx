@@ -18,15 +18,13 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Ian Bharrat's Portfolio AI Agent",
   description:
-    "Ask questions about Ian Bharrat's background, cloud experience, data analytics projects, and career aspirations.",
+    "Ask questions about Ian Bharrat's software engineering, cloud, and DevOps experience, projects, and career goals.",
   keywords: [
     "Ian Bharrat",
     "Portfolio AI Agent",
     "Software Engineer",
-    "Cloud Engineer",
-    "DevOps",
-    "Terraform",
-    "Data Analytics",
+    "Cloud & DevOps Engineer",
+    "Full-Stack Developer",
   ],
   authors: [{ name: "Ian Bharrat" }],
 };

@@ -80,7 +80,7 @@ export function Header({
               Ian Bharrat&apos;s Portfolio AI Agent
             </h1>
             <p className="text-[11px] text-[#c9aeba] truncate max-w-[200px] sm:max-w-none">
-              Software Engineering • Infrastructure • Data Analytics
+              {IAN_PROFILE.roles.join(" • ")}
             </p>
           </div>
         </div>

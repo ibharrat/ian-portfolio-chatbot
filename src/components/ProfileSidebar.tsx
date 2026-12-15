@@ -79,16 +79,14 @@ export function ProfileSidebar({
                 <Target className="w-3 h-3 text-[#f6a4b4]" /> Career Aspirations
               </span>
               <div className="flex flex-wrap gap-1">
-                {["Software Engineer", "Infrastructure", "Data Analytics"].map(
-                  (role, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2 py-0.5 rounded bg-[#3b1929] border border-[#56273c] text-[11px] text-[#eadde1]"
-                    >
-                      {role}
-                    </span>
-                  )
-                )}
+                {IAN_PROFILE.roles.map((role) => (
+                  <span
+                    key={role}
+                    className="px-2 py-0.5 rounded bg-[#3b1929] border border-[#56273c] text-[11px] text-[#eadde1]"
+                  >
+                    {role}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -141,9 +139,9 @@ export function ProfileSidebar({
                   <div className="text-[#bfa5af] mt-0.5">
                     {edu.institution} • {edu.gradDate}
                   </div>
-                  {edu.honors && (
+                  {(edu.option || edu.honors) && (
                     <div className="mt-2 pt-1.5 border-t border-[#441f30] text-[11px] text-[#d0bac3]">
-                      {edu.honors}
+                      {[edu.option, edu.honors].filter(Boolean).join(" • ")}
                     </div>
                   )}
                 </div>
@@ -206,7 +204,7 @@ export function ProfileSidebar({
               <button
                 onClick={() =>
                   onSelectPrompt(
-                    "Describe Ian's Cloud Engineer Internship at Cintas and what he achieved with GCP and Terraform."
+                    "Describe Ian's internships at Cintas and Diamond Distribution and what he achieved in each."
                   )
                 }
                 className="text-[11px] text-[#bfa5af] hover:text-[#eadde1] flex items-center gap-0.5 transition-colors"
@@ -244,7 +242,7 @@ export function ProfileSidebar({
               <button
                 onClick={() =>
                   onSelectPrompt(
-                    "Tell me about Ian's Python Movie Data Visualization and HashiCorp Packer projects."
+                    "Tell me about Ian's LivePlot and Personalized AI Chatbot projects."
                   )
                 }
                 className="text-[11px] text-[#bfa5af] hover:text-[#eadde1] flex items-center gap-0.5 transition-colors"
@@ -273,7 +271,7 @@ export function ProfileSidebar({
                     )}
                   </div>
                   <div className="text-[11px] text-[#bfa5af] mt-0.5 line-clamp-2">
-                    {proj.description}
+                    {proj.highlights[0]}
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {proj.techStack.slice(0, 4).map((t, i) => (
@@ -290,42 +288,30 @@ export function ProfileSidebar({
             </div>
           </div>
 
-          {/* Core Tech Stack */}
+          {/* Technical Skills */}
           <div className="space-y-2.5 pb-6">
             <h4 className="text-xs font-medium uppercase tracking-wider text-[#d0bac3] flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 text-[#bfa5af]" />
-              Core Tech Stack
+              Technical Skills
             </h4>
-            <div className="flex flex-wrap gap-1">
-              {[
-                "Python",
-                "SQL",
-                "Pandas",
-                "NumPy",
-                "Matplotlib",
-                "GCP (BigQuery)",
-                "Vertex AI",
-                "AWS (S3, SageMaker)",
-                "Terraform",
-                "dbt",
-                "Airflow",
-                "Docker",
-                "Kubernetes",
-                "GitLab CI/CD",
-                "Go",
-                "Linux",
-              ].map((skill, i) => (
-                <button
-                  key={i}
-                  onClick={() =>
-                    onSelectPrompt(`Tell me about Ian's experience with ${skill}.`)
-                  }
-                  className="px-2 py-0.5 rounded paper-button text-[11px] text-[#cbb5be] hover:text-[#f7eef1] transition-colors"
-                >
-                  {skill}
-                </button>
-              ))}
-            </div>
+            {IAN_PROFILE.skills.map((group) => (
+              <div key={group.label} className="space-y-1.5">
+                <div className="text-[11px] text-[#bfa5af]">{group.label}</div>
+                <div className="flex flex-wrap gap-1">
+                  {group.items.map((skill) => (
+                    <button
+                      key={skill}
+                      onClick={() =>
+                        onSelectPrompt(`Tell me about Ian's experience with ${skill}.`)
+                      }
+                      className="px-2 py-0.5 rounded paper-button text-left text-[11px] text-[#cbb5be] hover:text-[#f7eef1] transition-colors"
+                    >
+                      {skill}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </aside>
