@@ -338,15 +338,15 @@ export default function Home() {
   };
 
   return (
-    <div className="relative flex flex-col h-screen paper-canvas text-[#f2e6ea] overflow-hidden font-sans">
-      {/* Rough bump-mapped construction paper relief + organic pulp mottling */}
+    <div className="relative flex flex-col h-screen paper-canvas text-[#f2e8eb] overflow-hidden font-sans">
+      {/* Flat matte scrapbook construction paper grain & paper fibers */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-50 paper-rough-tooth opacity-[0.17] mix-blend-soft-light"
+        className="pointer-events-none absolute inset-0 z-50 paper-scrapbook-grain opacity-80"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-50 paper-pulp-mottle opacity-[0.11] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 z-50 paper-scrapbook-fibers"
       />
 
       {/* Top Header */}
@@ -403,7 +403,7 @@ export default function Home() {
           <div className="p-4 sm:p-5 border-t border-[#54243a] paper-bar">
             <div className="max-w-3xl mx-auto space-y-2">
               {/* Text Input Box */}
-              <div className="relative flex items-end rounded-xl paper-card focus-within:border-[#853a5b] transition-colors">
+              <div className="relative flex items-end rounded-lg paper-card focus-within:border-[#853a5b] transition-colors">
                 <textarea
                   ref={textareaRef}
                   value={input}

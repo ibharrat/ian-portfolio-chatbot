@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #230d17;
-  --foreground: #f2e6ea;
+  --background: #2b131d;
+  --foreground: #f2e8eb;
 }
 
 body {
   color: var(--foreground);
-  background: linear-gradient(142deg, #42192a 0%, #2b101c 48%, #180810 100%);
+  background: linear-gradient(160deg, #331723 0%, #2a121c 55%, #230e17 100%);
   background-attachment: fixed;
   font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
   font-weight: 500;
@@ -20,82 +20,61 @@ body {
   overflow-x: hidden;
 }
 
-/* Rough bump-mapped construction paper tooth (3D fiber relief) */
-.paper-rough-tooth {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 280 280' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='roughTooth' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.52' numOctaves='5' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffe6ee' surfaceScale='2.4' result='relief'%3E%3CfeDistantLight azimuth='42' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23roughTooth)'/%3E%3C/svg%3E");
+/* Dry matte scrapbook construction paper tooth (fine chalky grain, no 3D gloss) */
+.paper-scrapbook-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='dryGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 0 0.91  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23dryGrain)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 260px 260px;
+  background-size: 160px 160px;
 }
 
-/* Coarse organic paper pulp & arts-and-crafts dye mottling */
-.paper-pulp-mottle {
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='pulpMottle'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' stitchTiles='stitch' result='cloud'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pulpMottle)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fineFlecks'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fineFlecks)'/%3E%3C/svg%3E");
-  background-repeat: repeat, repeat;
-  background-size: 320px 320px, 180px 180px;
+/* Visible scrapbook paper fibers & tiny pulp flecks */
+.paper-scrapbook-fibers {
+  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M14 22c5 2 9-1 13 1' stroke='%23f7e8ed' stroke-opacity='0.09' stroke-width='0.6'/%3E%3Cpath d='M62 12c-3 5 1 9-2 13' stroke='%2312050a' stroke-opacity='0.16' stroke-width='0.6'/%3E%3Cpath d='M118 28c6-3 10 2 15-1' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M152 54c-4 4-2 9-6 12' stroke='%2312050a' stroke-opacity='0.14' stroke-width='0.6'/%3E%3Cpath d='M34 68c4 4 9 1 12 5' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.6'/%3E%3Cpath d='M88 58c5-2 8 3 13 0' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.5'/%3E%3Cpath d='M18 112c6-2 10 3 14 0' stroke='%23f7e8ed' stroke-opacity='0.09' stroke-width='0.55'/%3E%3Cpath d='M74 102c-2 6 3 9 0 14' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.6'/%3E%3Cpath d='M132 108c5 3 8-2 13 1' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M48 152c5-3 9 1 13-2' stroke='%2312050a' stroke-opacity='0.16' stroke-width='0.6'/%3E%3Cpath d='M104 148c-3 5 2 8-1 13' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M156 142c4 3 8 0 11 4' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.55'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='42' cy='38' r='0.6' fill='%23f7e8ed' fill-opacity='0.12'/%3E%3Ccircle cx='96' cy='24' r='0.7' fill='%2312050a' fill-opacity='0.18'/%3E%3Ccircle cx='144' cy='18' r='0.55' fill='%23f7e8ed' fill-opacity='0.1'/%3E%3Ccircle cx='24' cy='92' r='0.65' fill='%2312050a' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='82' r='0.6' fill='%23f7e8ed' fill-opacity='0.11'/%3E%3Ccircle cx='164' cy='96' r='0.7' fill='%2312050a' fill-opacity='0.16'/%3E%3Ccircle cx='66' cy='134' r='0.55' fill='%23f7e8ed' fill-opacity='0.11'/%3E%3Ccircle cx='138' cy='166' r='0.65' fill='%2312050a' fill-opacity='0.17'/%3E%3Ccircle cx='18' cy='162' r='0.6' fill='%23f7e8ed' fill-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
-/* Realistic directional sunlit construction paper canvas gradient */
+/* Flat, even daylight matte construction paper background sheet */
 .paper-canvas {
-  background:
-    radial-gradient(ellipse at 12% 10%, rgba(168, 58, 96, 0.34) 0%, transparent 56%),
-    radial-gradient(ellipse at 78% 35%, rgba(122, 38, 68, 0.2) 0%, transparent 52%),
-    radial-gradient(ellipse at 88% 92%, rgba(14, 3, 8, 0.65) 0%, transparent 58%),
-    linear-gradient(142deg, #431a2b 0%, #2d111e 48%, #180810 100%);
+  background: linear-gradient(160deg, #351824 0%, #2b131d 52%, #220e16 100%);
 }
 
-/* Heavy layered construction paper header & footer bars */
+/* Flat-laid construction paper header & footer strips */
 .paper-bar {
-  background: linear-gradient(170deg, #321321 0%, #240d17 62%, #1b0911 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 232, 0.11),
-    0 4px 14px rgba(8, 2, 5, 0.5);
+  background: linear-gradient(180deg, #271019 0%, #210d15 100%);
+  box-shadow: 0 1px 0 rgba(12, 3, 7, 0.45), 0 2px 4px rgba(12, 3, 7, 0.2);
 }
 
-/* Cut-paper cardstock panels */
+/* Cut-out matte cardstock panels laying flat on the base sheet */
 .paper-card {
-  background: linear-gradient(155deg, #3b1727 0%, #2d111e 60%, #240d17 100%);
-  border: 1px solid #57263b;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 234, 0.12),
-    inset 0 -1px 0 rgba(12, 3, 7, 0.35),
-    0 4px 12px rgba(8, 2, 5, 0.45);
+  background: linear-gradient(165deg, #3a1a27 0%, #321622 100%);
+  border: 1px solid #522739;
+  box-shadow: 1.5px 2px 0 rgba(14, 4, 8, 0.24), 0 1px 3px rgba(14, 4, 8, 0.22);
 }
 
-/* Assistant bubble: warm burgundy-plum construction paper sheet */
+/* Assistant bubble: flat dusty plum-burgundy scrapbook cutout */
 .paper-bubble-assistant {
-  background: linear-gradient(150deg, #3a1726 0%, #2c101d 58%, #230c17 100%);
-  border: 1px solid #58263c;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 224, 234, 0.14),
-    inset 0 -1px 0 rgba(12, 3, 7, 0.4),
-    0 6px 16px -2px rgba(8, 2, 5, 0.56),
-    0 2px 5px rgba(8, 2, 5, 0.4);
+  background: linear-gradient(165deg, #3d1c2a 0%, #341723 100%);
+  border: 1px solid #55293c;
+  box-shadow: 2px 2px 0 rgba(14, 4, 8, 0.26), 0 1px 3px rgba(14, 4, 8, 0.22);
 }
 
-/* User bubble: richer cranberry-rose construction paper cutout */
+/* User bubble: flat warm rose-wine construction paper cutout */
 .paper-bubble-user {
-  background: linear-gradient(150deg, #642540 0%, #4f1c32 58%, #3e1426 100%);
-  border: 1px solid #7f3554;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 228, 236, 0.2),
-    inset 0 -1px 0 rgba(16, 4, 9, 0.42),
-    0 6px 16px -2px rgba(8, 2, 5, 0.58),
-    0 2px 5px rgba(8, 2, 5, 0.42);
+  background: linear-gradient(165deg, #5c273e 0%, #4e2034 100%);
+  border: 1px solid #763651;
+  box-shadow: 2px 2px 0 rgba(14, 4, 8, 0.28), 0 1px 3px rgba(14, 4, 8, 0.24);
 }
 
 .paper-button {
-  background: linear-gradient(175deg, #421a2c 0%, #311220 100%);
-  border: 1px solid #5c283f;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 226, 234, 0.12),
-    0 2px 5px rgba(8, 2, 5, 0.42);
+  background: linear-gradient(180deg, #421d2d 0%, #381826 100%);
+  border: 1px solid #5c2b40;
+  box-shadow: 1px 1.5px 0 rgba(14, 4, 8, 0.26);
 }
 
 .paper-button:hover {
-  background: linear-gradient(175deg, #522137 0%, #3d1728 100%);
-  border-color: #753451;
+  background: linear-gradient(180deg, #4d2235 0%, #421c2d 100%);
+  border-color: #70354f;
 }
 
 /* Custom wine scrollbar */
@@ -105,16 +84,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1d0a13;
+  background: #230e17;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #54243a;
+  background: #522739;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6e304c;
+  background: #6b324a;
 }
 
 /* Text selection */
@@ -148,7 +127,7 @@ body {
 
 /* Markdown prose inside chat bubbles */
 .prose-dark {
-  color: #f2e6ea;
+  color: #f2e8eb;
   font-size: 0.95rem;
   line-height: 1.68;
   font-weight: 500;
@@ -191,20 +170,20 @@ body {
 }
 
 .prose-dark code {
-  background: #421b2d;
-  border: 1px solid #5d2941;
+  background: #461f30;
+  border: 1px solid #5e2c42;
   color: #f0cad5;
   padding: 0.15rem 0.35rem;
-  border-radius: 0.375rem;
+  border-radius: 0.25rem;
   font-size: 0.85em;
   font-family: var(--font-geist-mono), monospace;
   font-weight: 500;
 }
 
 .prose-dark pre {
-  background: #220c16;
-  border: 1px solid #4a2033;
-  border-radius: 0.5rem;
+  background: #240f18;
+  border: 1px solid #4c2335;
+  border-radius: 0.375rem;
   padding: 0.75rem 1rem;
   margin: 0.75rem 0;
   overflow-x: auto;
@@ -214,7 +193,7 @@ body {
   background: transparent;
   border: none;
   padding: 0;
-  color: #f2e6ea;
+  color: #f2e8eb;
   font-weight: 500;
 }
 

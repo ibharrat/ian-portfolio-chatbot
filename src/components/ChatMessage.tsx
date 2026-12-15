@@ -184,12 +184,12 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
         </div>
       )}
 
-      {/* Message Bubble - Layered colored construction paper sheets */}
+      {/* Message Bubble - Flat-laid scrapbook construction paper cutouts */}
       <div
-        className={`relative max-w-[88%] sm:max-w-[82%] rounded-2xl px-4 py-3 text-sm transition-all ${
+        className={`relative max-w-[88%] sm:max-w-[82%] rounded-lg px-4 py-3 text-sm transition-all ${
           isUser
-            ? "paper-bubble-user text-[#fcf5f7] rounded-tr-sm"
-            : "paper-bubble-assistant text-[#f2e6ea] rounded-tl-sm"
+            ? "paper-bubble-user text-[#fcf5f7] rounded-tr-none"
+            : "paper-bubble-assistant text-[#f2e8eb] rounded-tl-none"
         }`}
       >
         {isUser ? (

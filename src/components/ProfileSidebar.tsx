@@ -59,7 +59,7 @@ export function ProfileSidebar({
           </div>
 
           {/* Bio & Aspirations Card */}
-          <div className="p-4 rounded-xl paper-card space-y-3">
+          <div className="p-4 rounded-lg paper-card space-y-3">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="font-medium text-[#f7eef1] text-sm">
