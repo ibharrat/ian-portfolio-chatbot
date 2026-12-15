@@ -67,7 +67,7 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#54243a] paper-bar">
+    <header className="sticky top-0 z-40 w-full paper-bar">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Left: Branding */}
         <div className="flex items-center gap-3 min-w-0">
@@ -79,7 +79,7 @@ export function Header({
             <h1 className="text-sm font-semibold text-[#fcf5f7] tracking-tight truncate">
               Ian Bharrat&apos;s Portfolio AI Agent
             </h1>
-            <p className="text-[11px] text-[#b496a3] truncate max-w-[200px] sm:max-w-none">
+            <p className="text-[11px] text-[#c9aeba] truncate max-w-[200px] sm:max-w-none">
               Software Engineering • Infrastructure • Data Analytics
             </p>
           </div>
@@ -91,7 +91,7 @@ export function Header({
             <button
               onClick={onClearChat}
               title="Reset conversation"
-              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg paper-button text-[#bba3ac] hover:text-[#f7eef1] transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg paper-button text-[#d0bac3] hover:text-[#f7eef1] transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Reset</span>
@@ -121,7 +121,7 @@ export function Header({
             target="_blank"
             rel="noopener noreferrer"
             title="LinkedIn Profile"
-            className="flex items-center justify-center w-7 h-7 rounded-lg paper-button text-[#bba3ac] hover:text-[#f7eef1] transition-colors"
+            className="flex items-center justify-center w-7 h-7 rounded-lg paper-button text-[#d0bac3] hover:text-[#f7eef1] transition-colors"
           >
             <LinkedinIcon className="w-3.5 h-3.5" />
           </a>
@@ -131,7 +131,7 @@ export function Header({
             target="_blank"
             rel="noopener noreferrer"
             title="GitHub Profile"
-            className="flex items-center justify-center w-7 h-7 rounded-lg paper-button text-[#bba3ac] hover:text-[#f7eef1] transition-colors"
+            className="flex items-center justify-center w-7 h-7 rounded-lg paper-button text-[#d0bac3] hover:text-[#f7eef1] transition-colors"
           >
             <GithubIcon className="w-3.5 h-3.5" />
           </a>
@@ -139,9 +139,9 @@ export function Header({
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             title={sidebarOpen ? "Hide Profile" : "Show Profile"}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               sidebarOpen
-                ? "ink-fill border-transparent text-[#fcf5f7]"
+                ? "ink-fill text-[#fcf5f7]"
                 : "paper-button text-[#eadde1] hover:text-[#f7eef1]"
             }`}
           >

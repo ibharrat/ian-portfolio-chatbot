@@ -339,16 +339,6 @@ export default function Home() {
 
   return (
     <div className="relative flex flex-col h-screen paper-canvas text-[#f2e8eb] overflow-hidden font-sans">
-      {/* Flat matte scrapbook construction paper grain & paper fibers */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-50 paper-scrapbook-grain opacity-80"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-50 paper-scrapbook-fibers"
-      />
-
       {/* Top Header */}
       <Header
         sidebarOpen={sidebarOpen}
@@ -399,8 +389,8 @@ export default function Home() {
             </button>
           )}
 
-          {/* Input Area - Layered matte construction paper bar */}
-          <div className="p-4 sm:p-5 border-t border-[#54243a] paper-bar">
+          {/* Input Area - Printed ink bar */}
+          <div className="p-4 sm:p-5 paper-bar relative z-10">
             <div className="max-w-3xl mx-auto space-y-2">
               {/* Text Input Box */}
               <div className="relative flex items-end rounded-lg paper-card focus-within:[--accent:#d8658c]">
@@ -412,7 +402,7 @@ export default function Home() {
                   placeholder="Ask a question about Ian's experience or background..."
                   rows={1}
                   disabled={isLoading}
-                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#f2e6ea] placeholder-[#a88b97] focus:outline-none max-h-44 disabled:opacity-60"
+                  className="w-full resize-none bg-transparent py-3 pl-4 pr-24 text-sm font-medium text-[#f2e6ea] placeholder-[#c4a9b4] focus:outline-none max-h-44 disabled:opacity-60"
                 />
 
                 <div className="absolute right-2 bottom-2 flex items-center gap-1.5">
@@ -438,7 +428,7 @@ export default function Home() {
               </div>
 
               {/* Subtitle / Footer notes */}
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#a88b97] px-1">
+              <div className="flex items-center justify-between text-[11px] font-medium text-[#c4a9b4] px-1">
                 <span>Grounded in Ian Bharrat&apos;s resume, projects, and credentials</span>
                 <span className="hidden sm:inline">Press Enter to send</span>
               </div>

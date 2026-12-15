@@ -10,8 +10,7 @@
 
 body {
   color: var(--foreground);
-  background: linear-gradient(160deg, #331723 0%, #2a121c 55%, #230e17 100%);
-  background-attachment: fixed;
+  background: var(--background);
   font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -21,111 +20,96 @@ body {
   overflow-x: hidden;
 }
 
-/* Dry matte scrapbook construction paper tooth (fine chalky grain, no 3D gloss) */
-.paper-scrapbook-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='dryGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.96  0 0 0 0 0.88  0 0 0 0 0.91  0 0 0 0.24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23dryGrain)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 160px 160px;
-}
-
-/* Visible scrapbook paper fibers & tiny pulp flecks */
-.paper-scrapbook-fibers {
-  background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M14 22c5 2 9-1 13 1' stroke='%23f7e8ed' stroke-opacity='0.09' stroke-width='0.6'/%3E%3Cpath d='M62 12c-3 5 1 9-2 13' stroke='%2312050a' stroke-opacity='0.16' stroke-width='0.6'/%3E%3Cpath d='M118 28c6-3 10 2 15-1' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M152 54c-4 4-2 9-6 12' stroke='%2312050a' stroke-opacity='0.14' stroke-width='0.6'/%3E%3Cpath d='M34 68c4 4 9 1 12 5' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.6'/%3E%3Cpath d='M88 58c5-2 8 3 13 0' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.5'/%3E%3Cpath d='M18 112c6-2 10 3 14 0' stroke='%23f7e8ed' stroke-opacity='0.09' stroke-width='0.55'/%3E%3Cpath d='M74 102c-2 6 3 9 0 14' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.6'/%3E%3Cpath d='M132 108c5 3 8-2 13 1' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M48 152c5-3 9 1 13-2' stroke='%2312050a' stroke-opacity='0.16' stroke-width='0.6'/%3E%3Cpath d='M104 148c-3 5 2 8-1 13' stroke='%23f7e8ed' stroke-opacity='0.08' stroke-width='0.55'/%3E%3Cpath d='M156 142c4 3 8 0 11 4' stroke='%2312050a' stroke-opacity='0.15' stroke-width='0.55'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='42' cy='38' r='0.6' fill='%23f7e8ed' fill-opacity='0.12'/%3E%3Ccircle cx='96' cy='24' r='0.7' fill='%2312050a' fill-opacity='0.18'/%3E%3Ccircle cx='144' cy='18' r='0.55' fill='%23f7e8ed' fill-opacity='0.1'/%3E%3Ccircle cx='24' cy='92' r='0.65' fill='%2312050a' fill-opacity='0.16'/%3E%3Ccircle cx='112' cy='82' r='0.6' fill='%23f7e8ed' fill-opacity='0.11'/%3E%3Ccircle cx='164' cy='96' r='0.7' fill='%2312050a' fill-opacity='0.16'/%3E%3Ccircle cx='66' cy='134' r='0.55' fill='%23f7e8ed' fill-opacity='0.11'/%3E%3Ccircle cx='138' cy='166' r='0.65' fill='%2312050a' fill-opacity='0.17'/%3E%3Ccircle cx='18' cy='162' r='0.6' fill='%23f7e8ed' fill-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-}
-
-/* Flat, even daylight matte construction paper background sheet */
-.paper-canvas {
-  background: linear-gradient(160deg, #351824 0%, #2b131d 52%, #220e16 100%);
-}
-
-/* Flat-laid construction paper header & footer strips */
-.paper-bar {
-  background: linear-gradient(180deg, #271019 0%, #210d15 100%);
-  box-shadow: 0 1px 0 rgba(12, 3, 7, 0.45), 0 2px 4px rgba(12, 3, 7, 0.2);
-}
-
 /* ---------- Printed ink (from LivePlot) ----------
-   The shading of LivePlot's logo dot, panel outlines and chips, all mixed from --accent: matte,
-   faintly lit at the top left, deepening toward the bottom right, with a tight dark shadow below.
-   No glow. The gradients are declared on the elements, not :root, so overriding --accent on one
-   element re-inks just that element. */
-.ink-dot,
-.ink-fill,
+   The whole page is made of the ink on LivePlot's logo dot, mixed from --accent: matte, lit at the
+   top left and deepening toward the bottom right, with a fine print grain. Each surface is a
+   cut-out pasted on the one below: a shaded lower edge and a tight dark shadow. No glow.
+   Every surface sets its own shading (--ink); the grain is blended into it, under the text. */
+.paper-canvas,
+.paper-bar,
 .paper-card,
 .paper-bubble-assistant,
-.paper-button {
-  --ink-radial: radial-gradient(70% 70% at 38% 32%,
+.paper-bubble-user,
+.paper-button,
+.ink-dot,
+.ink-fill {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.24 0.24 0.24 0 0.14 0.24 0.24 0.24 0 0.14 0.24 0.24 0.24 0 0.14 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-image: var(--grain), var(--ink);
+  background-size: 240px 240px, 100% 100%;
+  background-origin: border-box;
+  background-blend-mode: overlay, normal;
+}
+
+/* The page: one big sheet of ink, lit from the upper left like the dot */
+.paper-canvas {
+  --ink: radial-gradient(120% 130% at 22% 8%,
+    color-mix(in srgb, var(--accent) 78%, black) 0%,
+    color-mix(in srgb, var(--accent) 56%, black) 38%,
+    color-mix(in srgb, var(--accent) 32%, black) 72%,
+    color-mix(in srgb, var(--accent) 18%, black) 100%);
+}
+
+/* Header, footer and sidebar: darker strips laid on the page */
+.paper-bar {
+  --ink: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 42%, black) 0%,
+    color-mix(in srgb, var(--accent) 27%, black) 50%,
+    color-mix(in srgb, var(--accent) 15%, black) 100%);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Cards, input box and assistant bubbles: dark cut-outs */
+.paper-card,
+.paper-bubble-assistant {
+  --ink: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 46%, black) 0%,
+    color-mix(in srgb, var(--accent) 34%, black) 45%,
+    color-mix(in srgb, var(--accent) 20%, black) 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 3px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* User bubble: the logo dot's own stops. Laid on the diagonal, since the radial reads as a glow on
+   a wide shape. */
+.paper-bubble-user {
+  --ink: linear-gradient(155deg,
     color-mix(in srgb, var(--accent) 92%, white) 0%,
     color-mix(in srgb, var(--accent) 82%, black) 45%,
     color-mix(in srgb, var(--accent) 40%, black) 100%);
-  --ink-linear: linear-gradient(155deg,
-    color-mix(in srgb, var(--accent) 75%, white) 0%,
-    var(--accent) 22%,
-    color-mix(in srgb, var(--accent) 65%, black) 55%,
-    color-mix(in srgb, var(--accent) 22%, black) 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 3px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Secondary buttons: small raised chips */
+.paper-button {
+  --ink: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 66%, black) 0%,
+    color-mix(in srgb, var(--accent) 48%, black) 45%,
+    color-mix(in srgb, var(--accent) 28%, black) 100%);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.65);
 }
 
 /* Logo mark and assistant avatar: LivePlot's dot */
 .ink-dot {
+  --ink: radial-gradient(70% 70% at 38% 32%,
+    color-mix(in srgb, var(--accent) 92%, white) 0%,
+    color-mix(in srgb, var(--accent) 82%, black) 45%,
+    color-mix(in srgb, var(--accent) 40%, black) 100%);
   border-radius: 9999px;
-  background: var(--ink-radial);
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
 }
 
 /* Primary / active controls: LivePlot's filled chip */
 .ink-fill {
-  background: var(--ink-linear) border-box;
+  --ink: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 75%, white) 0%,
+    var(--accent) 22%,
+    color-mix(in srgb, var(--accent) 65%, black) 55%,
+    color-mix(in srgb, var(--accent) 22%, black) 100%);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.8);
 }
 
+.paper-button:hover,
 .ink-fill:hover:not(:disabled) {
   filter: brightness(1.15);
-}
-
-/* Cardstock panels: the ink is an outline, drawn under a transparent border, while the paper
-   color fills the inside (padding-box) */
-.paper-card {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(165deg, #3a1a27 0%, #321622 100%) padding-box,
-    var(--ink-linear) border-box;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.5);
-}
-
-/* Assistant bubble: outlined like the cards */
-.paper-bubble-assistant {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(165deg, #3d1c2a 0%, #341723 100%) padding-box,
-    var(--ink-linear) border-box;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.5);
-}
-
-/* User bubble: solid ink, in the logo dot's stops. Laid on the diagonal, since the radial reads as
-   a glow on a wide shape; darker than --ink-linear so the text stays readable. */
-.paper-bubble-user {
-  background: linear-gradient(155deg,
-    color-mix(in srgb, var(--accent) 92%, white) 0%,
-    color-mix(in srgb, var(--accent) 82%, black) 45%,
-    color-mix(in srgb, var(--accent) 40%, black) 100%);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
-}
-
-/* Secondary buttons: a hairline ink outline */
-.paper-button {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, #421d2d 0%, #381826 100%) padding-box,
-    var(--ink-linear) border-box;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-.paper-button:hover {
-  background:
-    linear-gradient(180deg, #4d2235 0%, #421c2d 100%) padding-box,
-    var(--ink-linear) border-box;
 }
 
 /* Custom wine scrollbar */

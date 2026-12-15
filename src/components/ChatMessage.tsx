@@ -184,7 +184,7 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
         </div>
       )}
 
-      {/* Message Bubble - Flat-laid scrapbook construction paper cutouts */}
+      {/* Message Bubble - printed ink cut-outs */}
       <div
         className={`relative max-w-[88%] sm:max-w-[82%] rounded-lg px-4 py-3 text-sm transition-all ${
           isUser
@@ -265,7 +265,7 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
         {/* Message footer & copy action */}
         <div
           className={`flex items-center gap-2 mt-1.5 text-[11px] ${
-            isUser ? "justify-end text-[#f0d3dd]" : "justify-between text-[#b496a3]"
+            isUser ? "justify-end text-[#f0d3dd]" : "justify-between text-[#c9aeba]"
           }`}
         >
           {message.timestamp && <span>{message.timestamp}</span>}
@@ -274,7 +274,7 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
             <button
               onClick={copyContent}
               title="Copy message"
-              className="opacity-0 group-hover:opacity-100 flex items-center gap-1 text-[11px] text-[#b496a3] hover:text-[#f2e6ea] transition-opacity ml-auto"
+              className="opacity-0 group-hover:opacity-100 flex items-center gap-1 text-[11px] text-[#c9aeba] hover:text-[#f2e6ea] transition-opacity ml-auto"
             >
               {copied ? (
                 <>
