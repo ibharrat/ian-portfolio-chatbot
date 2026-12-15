@@ -5,6 +5,7 @@ import { Send, Square, ArrowDown } from "lucide-react";
 import { Header } from "@/components/Header";
 import { ProfileSidebar } from "@/components/ProfileSidebar";
 import { ChatMessage, MessageItem } from "@/components/ChatMessage";
+import { startTypewriter } from "@/lib/typewriter";
 
 const INTRO_TEXT = `Hello! I'm Ian Bharrat's Portfolio AI Agent.
 
@@ -30,7 +31,7 @@ export default function Home() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const typingTickerCancelRef = useRef<(() => void) | null>(null);
-  const introRafRef = useRef<number | null>(null);
+  const introCancelRef = useRef<(() => void) | null>(null);
 
   // Auto-scroll logic
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
@@ -49,48 +50,35 @@ export default function Home() {
     }
   }, [messages, isLoading, isIntroTyping, scrollToBottom]);
 
-  // Smooth 60fps fluid typing effect for intro welcome message
+  const setMessageContent = useCallback((id: string, content: string) => {
+    setMessages((prev) =>
+      prev.map((msg) => (msg.id === id ? { ...msg, content } : msg))
+    );
+  }, []);
+
+  // Type out the intro welcome message
   const startIntroTyping = useCallback(() => {
-    if (introRafRef.current) cancelAnimationFrame(introRafRef.current);
+    introCancelRef.current?.();
     setIsIntroTyping(true);
 
-    const startTime = performance.now();
-    const charsPerSecond = 48; // fluid, editorial reading cadence
-    let lastCharCount = -1;
-
-    const frame = (now: number) => {
-      const elapsed = (now - startTime) / 1000;
-      const targetCharCount = Math.min(
-        Math.floor(elapsed * charsPerSecond),
-        INTRO_TEXT.length
-      );
-
-      if (targetCharCount !== lastCharCount) {
-        lastCharCount = targetCharCount;
-        const currentText = INTRO_TEXT.slice(0, targetCharCount);
-        setMessages((prev) =>
-          prev.map((msg) =>
-            msg.id === "welcome-message" ? { ...msg, content: currentText } : msg
-          )
-        );
-      }
-
-      if (targetCharCount < INTRO_TEXT.length) {
-        introRafRef.current = requestAnimationFrame(frame);
-      } else {
-        introRafRef.current = null;
-        setIsIntroTyping(false);
-      }
+    let cancelled = false;
+    const typewriter = startTypewriter({
+      getText: () => INTRO_TEXT,
+      isComplete: () => true,
+      onType: (typed) => setMessageContent("welcome-message", typed),
+    });
+    introCancelRef.current = () => {
+      cancelled = true;
+      typewriter.stop();
     };
-
-    introRafRef.current = requestAnimationFrame(frame);
-  }, []);
+    typewriter.done.then(() => {
+      if (!cancelled) setIsIntroTyping(false);
+    });
+  }, [setMessageContent]);
 
   useEffect(() => {
     startIntroTyping();
-    return () => {
-      if (introRafRef.current) cancelAnimationFrame(introRafRef.current);
-    };
+    return () => introCancelRef.current?.();
   }, [startIntroTyping]);
 
   // Monitor scroll position
@@ -120,13 +108,9 @@ export default function Home() {
 
     // If intro was still typing, finish it immediately
     if (isIntroTyping) {
-      if (introRafRef.current) cancelAnimationFrame(introRafRef.current);
+      introCancelRef.current?.();
       setIsIntroTyping(false);
-      setMessages((prev) =>
-        prev.map((msg) =>
-          msg.id === "welcome-message" ? { ...msg, content: INTRO_TEXT } : msg
-        )
-      );
+      setMessageContent("welcome-message", INTRO_TEXT);
     }
 
     const userMessage: MessageItem = {
@@ -194,73 +178,14 @@ export default function Home() {
       const decoder = new TextDecoder();
 
       let incomingFullText = "";
-      let displayedLength = 0;
       let streamFinished = false;
-      let isCancelled = false;
-      let rafId: number | null = null;
 
-      // 60fps fluid ease-out typewriter loop
-      const typeWriterPromise = new Promise<void>((resolve) => {
-        let lastTime = performance.now();
-
-        const tick = (now: number) => {
-          if (isCancelled) {
-            resolve();
-            return;
-          }
-
-          const elapsedMs = now - lastTime;
-
-          const diff = incomingFullText.length - displayedLength;
-
-          if (diff > 0) {
-            let step = 1;
-            if (diff > 80) {
-              step = Math.ceil(diff * 0.16);
-            } else if (diff > 30) {
-              step = Math.ceil(diff * 0.12);
-            } else if (diff > 10) {
-              step = Math.ceil(diff * 0.08);
-            } else {
-              // Smooth human typing cadence on small tail (~18ms per char)
-              step = elapsedMs >= 16 ? 1 : 0;
-            }
-
-            if (step > 0) {
-              lastTime = now;
-              displayedLength = Math.min(displayedLength + step, incomingFullText.length);
-              const currentText = incomingFullText.slice(0, displayedLength);
-
-              setMessages((prev) =>
-                prev.map((msg) =>
-                  msg.id === assistantId ? { ...msg, content: currentText } : msg
-                )
-              );
-            }
-          }
-
-          if (streamFinished && displayedLength >= incomingFullText.length) {
-            resolve();
-            return;
-          }
-
-          rafId = requestAnimationFrame(tick);
-        };
-
-        rafId = requestAnimationFrame(tick);
+      const typewriter = startTypewriter({
+        getText: () => incomingFullText,
+        isComplete: () => streamFinished,
+        onType: (typed) => setMessageContent(assistantId, typed),
       });
-
-      typingTickerCancelRef.current = () => {
-        isCancelled = true;
-        if (rafId) cancelAnimationFrame(rafId);
-        if (incomingFullText) {
-          setMessages((prev) =>
-            prev.map((msg) =>
-              msg.id === assistantId ? { ...msg, content: incomingFullText } : msg
-            )
-          );
-        }
-      };
+      typingTickerCancelRef.current = typewriter.stop;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -274,9 +199,11 @@ export default function Home() {
       }
 
       // Wait until the typewriter finishes printing all text
-      await typeWriterPromise;
+      await typewriter.done;
       typingTickerCancelRef.current = null;
     } catch (err: unknown) {
+      typingTickerCancelRef.current?.();
+      typingTickerCancelRef.current = null;
       if ((err as Error).name === "AbortError") {
         console.log("Stream stopped by user");
       } else {
@@ -321,9 +248,6 @@ export default function Home() {
     }
     if (typingTickerCancelRef.current) {
       typingTickerCancelRef.current();
-    }
-    if (introRafRef.current) {
-      cancelAnimationFrame(introRafRef.current);
     }
     setIsLoading(false);
     setMessages([
