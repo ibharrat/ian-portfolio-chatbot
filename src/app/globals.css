@@ -5,6 +5,7 @@
 :root {
   --background: #2b131d;
   --foreground: #f2e8eb;
+  --accent: #b8446c; /* every ink gradient is mixed from this */
 }
 
 body {
@@ -45,36 +46,86 @@ body {
   box-shadow: 0 1px 0 rgba(12, 3, 7, 0.45), 0 2px 4px rgba(12, 3, 7, 0.2);
 }
 
-/* Cut-out matte cardstock panels laying flat on the base sheet */
-.paper-card {
-  background: linear-gradient(165deg, #3a1a27 0%, #321622 100%);
-  border: 1px solid #522739;
-  box-shadow: 1.5px 2px 0 rgba(14, 4, 8, 0.24), 0 1px 3px rgba(14, 4, 8, 0.22);
-}
-
-/* Assistant bubble: flat dusty plum-burgundy scrapbook cutout */
-.paper-bubble-assistant {
-  background: linear-gradient(165deg, #3d1c2a 0%, #341723 100%);
-  border: 1px solid #55293c;
-  box-shadow: 2px 2px 0 rgba(14, 4, 8, 0.26), 0 1px 3px rgba(14, 4, 8, 0.22);
-}
-
-/* User bubble: flat warm rose-wine construction paper cutout */
-.paper-bubble-user {
-  background: linear-gradient(165deg, #5c273e 0%, #4e2034 100%);
-  border: 1px solid #763651;
-  box-shadow: 2px 2px 0 rgba(14, 4, 8, 0.28), 0 1px 3px rgba(14, 4, 8, 0.24);
-}
-
+/* ---------- Printed ink (from LivePlot) ----------
+   The shading of LivePlot's logo dot, panel outlines and chips, all mixed from --accent: matte,
+   faintly lit at the top left, deepening toward the bottom right, with a tight dark shadow below.
+   No glow. The gradients are declared on the elements, not :root, so overriding --accent on one
+   element re-inks just that element. */
+.ink-dot,
+.ink-fill,
+.paper-card,
+.paper-bubble-assistant,
 .paper-button {
-  background: linear-gradient(180deg, #421d2d 0%, #381826 100%);
-  border: 1px solid #5c2b40;
-  box-shadow: 1px 1.5px 0 rgba(14, 4, 8, 0.26);
+  --ink-radial: radial-gradient(70% 70% at 38% 32%,
+    color-mix(in srgb, var(--accent) 92%, white) 0%,
+    color-mix(in srgb, var(--accent) 82%, black) 45%,
+    color-mix(in srgb, var(--accent) 40%, black) 100%);
+  --ink-linear: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 75%, white) 0%,
+    var(--accent) 22%,
+    color-mix(in srgb, var(--accent) 65%, black) 55%,
+    color-mix(in srgb, var(--accent) 22%, black) 100%);
+}
+
+/* Logo mark and assistant avatar: LivePlot's dot */
+.ink-dot {
+  border-radius: 9999px;
+  background: var(--ink-radial);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Primary / active controls: LivePlot's filled chip */
+.ink-fill {
+  background: var(--ink-linear) border-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.8);
+}
+
+.ink-fill:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+/* Cardstock panels: the ink is an outline, drawn under a transparent border, while the paper
+   color fills the inside (padding-box) */
+.paper-card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(165deg, #3a1a27 0%, #321622 100%) padding-box,
+    var(--ink-linear) border-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Assistant bubble: outlined like the cards */
+.paper-bubble-assistant {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(165deg, #3d1c2a 0%, #341723 100%) padding-box,
+    var(--ink-linear) border-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* User bubble: solid ink, in the logo dot's stops. Laid on the diagonal, since the radial reads as
+   a glow on a wide shape; darker than --ink-linear so the text stays readable. */
+.paper-bubble-user {
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--accent) 92%, white) 0%,
+    color-mix(in srgb, var(--accent) 82%, black) 45%,
+    color-mix(in srgb, var(--accent) 40%, black) 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Secondary buttons: a hairline ink outline */
+.paper-button {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #421d2d 0%, #381826 100%) padding-box,
+    var(--ink-linear) border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .paper-button:hover {
-  background: linear-gradient(180deg, #4d2235 0%, #421c2d 100%);
-  border-color: #70354f;
+  background:
+    linear-gradient(180deg, #4d2235 0%, #421c2d 100%) padding-box,
+    var(--ink-linear) border-box;
 }
 
 /* Custom wine scrollbar */

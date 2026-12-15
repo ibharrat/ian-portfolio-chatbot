@@ -71,7 +71,7 @@ export function Header({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         {/* Left: Branding */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg paper-card font-semibold text-[#fcf5f7] text-xs tracking-wider shrink-0">
+          <div className="flex items-center justify-center w-8 h-8 ink-dot font-semibold text-[#fcf5f7] text-xs tracking-wider shrink-0">
             IB
           </div>
 
@@ -141,7 +141,7 @@ export function Header({
             title={sidebarOpen ? "Hide Profile" : "Show Profile"}
             className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
               sidebarOpen
-                ? "bg-gradient-to-b from-[#4c2034] to-[#391626] border-[#6b2f4a] text-[#f7eef1]"
+                ? "ink-fill border-transparent text-[#fcf5f7]"
                 : "paper-button text-[#eadde1] hover:text-[#f7eef1]"
             }`}
           >

@@ -403,7 +403,7 @@ export default function Home() {
           <div className="p-4 sm:p-5 border-t border-[#54243a] paper-bar">
             <div className="max-w-3xl mx-auto space-y-2">
               {/* Text Input Box */}
-              <div className="relative flex items-end rounded-lg paper-card focus-within:border-[#853a5b] transition-colors">
+              <div className="relative flex items-end rounded-lg paper-card focus-within:[--accent:#d8658c]">
                 <textarea
                   ref={textareaRef}
                   value={input}
@@ -420,7 +420,7 @@ export default function Home() {
                     <button
                       onClick={stopGenerating}
                       title="Stop generating"
-                      className="p-1.5 rounded-lg paper-button text-[#f2e6ea] transition-colors"
+                      className="p-1.5 rounded-lg ink-fill text-[#fcf5f7]"
                     >
                       <Square className="w-4 h-4 fill-[#f2e6ea]" />
                     </button>
@@ -429,7 +429,7 @@ export default function Home() {
                       onClick={() => sendMessage()}
                       disabled={!input.trim()}
                       title="Send message (Enter)"
-                      className="p-1.5 rounded-lg paper-button text-[#fcf5f7] disabled:opacity-35 transition-colors"
+                      className="p-1.5 rounded-lg ink-fill text-[#fcf5f7] disabled:opacity-35"
                     >
                       <Send className="w-4 h-4" />
                     </button>

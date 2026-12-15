@@ -179,8 +179,8 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
     >
       {/* Assistant Avatar */}
       {!isUser && (
-        <div className="flex-shrink-0 w-7 h-7 rounded-lg paper-card flex items-center justify-center text-[#d8c1ca] mt-0.5">
-          <Sparkles className="w-3.5 h-3.5 text-[#f6a4b4]" />
+        <div className="flex-shrink-0 w-7 h-7 ink-dot flex items-center justify-center mt-0.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#fcf5f7]" />
         </div>
       )}
 
@@ -264,8 +264,8 @@ export function ChatMessage({ message, isStreaming = false }: ChatMessageProps) 
 
         {/* Message footer & copy action */}
         <div
-          className={`flex items-center gap-2 mt-1.5 text-[11px] text-[#b496a3] ${
-            isUser ? "justify-end" : "justify-between"
+          className={`flex items-center gap-2 mt-1.5 text-[11px] ${
+            isUser ? "justify-end text-[#f0d3dd]" : "justify-between text-[#b496a3]"
           }`}
         >
           {message.timestamp && <span>{message.timestamp}</span>}
