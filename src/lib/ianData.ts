@@ -157,7 +157,7 @@ export const IAN_PROFILE = {
       name: "AWS Certified CloudOps Engineer – Associate",
       formerly: "AWS Certified SysOps Administrator – Associate",
       issuer: "Amazon Web Services (AWS)",
-      badgeUrl: "https://www.credly.com/",
+      badgeUrl: "https://www.credly.com/badges/eb4048e0-82bb-4326-9f18-a8db34814569/public_url",
     },
     {
       name: "AWS Certified Cloud Practitioner",
@@ -219,7 +219,7 @@ The Personalized AI Chatbot is this website, the one the visitor is using now.
 
 # Certifications
 ${P.certifications
-  .map((c) => `- ${c.name}${c.formerly ? ` (formerly ${c.formerly})` : ""}, ${c.issuer}`)
+  .map((c) => `- ${c.name}${c.formerly ? ` (formerly ${c.formerly})` : ""}, ${c.issuer} | Credly badge: ${c.badgeUrl}`)
   .join("\n")}
 
 # Communication Instructions:
